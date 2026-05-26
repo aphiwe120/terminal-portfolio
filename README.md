@@ -4,8 +4,6 @@ A cinematic, fully interactive terminal-themed developer portfolio built with Re
 
 Designed to bypass standard web templates, this portfolio leverages custom CSS filtering, Framer Motion for buttery-smooth DOM manipulation, and asynchronous React state to simulate an authentic command-line environment.
 
-![Terminal Preview](public/your-photo.jpg) *<- Note: Replace this path with an actual screenshot of your UI later*
-
 ### Live Deployment
 🚀 **[mntambolabs.co.za](https://mntambolabs.co.za)** (Hosted on Vercel)
 
