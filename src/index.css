@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&display=swap');
+
+:root {
+  --bg-color: #050505;
+  --terminal-bg: rgba(10, 10, 10, 0.85);
+  --text-color: #00ff00;
+  --prompt-color: #00bfff;
+  --glow-green: 0 0 10px rgba(0, 255, 0, 0.4);
+  --glow-blue: 0 0 10px rgba(0, 191, 255, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-color);
+  background-image: 
+    radial-gradient(circle at 50% 50%, #111 0%, #000 100%);
+  color: var(--text-color);
+  font-family: 'Fira Code', monospace;
+  font-size: 15px;
+  line-height: 1.7;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* Authentic CRT Overlay */
+body::after {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+              linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+  z-index: 50;
+  background-size: 100% 2px, 3px 100%;
+  pointer-events: none;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 255, 0, 0.3);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 255, 0, 0.6);
+}
+
+/* Custom Selection */
+::selection {
+  background: var(--text-color);
+  color: var(--bg-color);
+}
+
+input {
+  background: transparent;
+  border: none;
+  color: var(--text-color);
+  font-family: 'Fira Code', monospace;
+  font-size: 15px;
+  width: 80%;
+  outline: none;
+  text-shadow: var(--glow-green);
+}
+
+.highlight { 
+  color: #fff; 
+  font-weight: bold; 
+  text-shadow: 0 0 8px rgba(255,255,255,0.3);
+}
+
+.prompt-text {
+  color: var(--prompt-color);
+  font-weight: bold;
+  text-shadow: var(--glow-blue);
+  margin-right: 12px;
+}
+
+.link { 
+  color: var(--prompt-color); 
+  text-decoration: none; 
+  border-bottom: 1px solid transparent;
+  transition: all 0.2s ease;
+  display: inline-block;
+}
+
+.link:hover { 
+  color: #fff; 
+  border-bottom: 1px solid #fff;
+  transform: translateX(5px);
+  text-shadow: 0 0 8px rgba(255,255,255,0.5);
+}
+
+/* OS Window UI */
+.os-window {
+  width: 100%;
+  max-width: 950px;
+  height: 85vh;
+  background: var(--terminal-bg);
+  border-radius: 10px;
+  border: 1px solid rgba(0, 255, 0, 0.15);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 20px rgba(0, 255, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+
+.os-header {
+  background: rgba(0, 0, 0, 0.6);
+  padding: 12px 15px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(0, 255, 0, 0.1);
+}
+
+.os-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.dot.red { background: #ff5f56; box-shadow: 0 0 5px rgba(255, 95, 86, 0.5); }
+.dot.yellow { background: #ffbd2e; box-shadow: 0 0 5px rgba(255, 189, 46, 0.5); }
+.dot.green { background: #27c93f; box-shadow: 0 0 5px rgba(39, 201, 63, 0.5); }
+
+.os-title {
+  flex-grow: 1;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.terminal-content {
+  padding: 25px;
+  overflow-y: auto;
+  flex-grow: 1;
+  scroll-behavior: smooth;
+}
